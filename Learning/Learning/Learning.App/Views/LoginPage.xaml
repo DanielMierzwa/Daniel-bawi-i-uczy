@@ -11,7 +11,7 @@
   <Button Text="Wróć" HorizontalOptions="Start" WidthRequest="110" Command="{Binding HomeCommand}"/>
   <VerticalStackLayout Grid.Row="1" Spacing="18" VerticalOptions="Center" MaximumWidthRequest="420" HorizontalOptions="Center">
    <Border WidthRequest="82" HeightRequest="82" Stroke="{DynamicResource Primary}" StrokeThickness="2" StrokeShape="RoundRectangle 22" HorizontalOptions="Center">
-    <Label Text="DBiU" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource Primary}" HorizontalOptions="Center" VerticalOptions="Center"/>
+        <Image Source="logo.png" HorizontalOptions="Center" VerticalOptions="Center"/>
    </Border>
    <Label Text="Witaj ponownie!" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
    <Label Text="Zaloguj się, aby wrócić do swoich materiałów." HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}"/>

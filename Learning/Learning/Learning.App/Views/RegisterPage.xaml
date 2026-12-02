@@ -10,8 +10,8 @@
    <Button Text="Wróć" HorizontalOptions="Start" WidthRequest="110" Command="{Binding BackCommand}"/>
   <VerticalStackLayout Grid.Row="1" Spacing="15" VerticalOptions="Center" MaximumWidthRequest="420" HorizontalOptions="Center">
    <Border WidthRequest="76" HeightRequest="76" Stroke="{DynamicResource Primary}" StrokeThickness="2" StrokeShape="RoundRectangle 20" HorizontalOptions="Center">
-    <Label Text="DBiU" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource Primary}" HorizontalOptions="Center" VerticalOptions="Center"/>
-   </Border>
+        <Image Source="logo.png" HorizontalOptions="Center" VerticalOptions="Center"/>
+    </Border>
    <Label Text="Utwórz konto" FontSize="28" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
    <Label Text="Dołącz i ucz się na własnych zasadach." HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}"/>
     <VerticalStackLayout Spacing="6"><Label Text="Nazwa użytkownika"/><Entry x:Name="LoginEntry" Placeholder="Wpisz nazwę użytkownika" Text="{Binding UserName}"/></VerticalStackLayout>

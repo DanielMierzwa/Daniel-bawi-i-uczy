@@ -6,16 +6,16 @@
     <VerticalStackLayout>
         <Grid ColumnDefinitions="auto,*,auto" RowDefinitions="auto,*" Padding="25">
             <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="15">
-                <ImageButton HeightRequest="10" Source="left_arrow.png" Command="{Binding BackButtonCommand}"/>
-                <ImageButton HeightRequest="10" Source="right_arrow.png" Command="{Binding NextButtonCommand}"/>
-                <ImageButton HeightRequest="10" Source="close.png" Command="{Binding DeleteCardCommand}"/>
+                <ImageButton HeightRequest="50"  Aspect="AspectFit" Source="arrow_left.png" Command="{Binding BackButtonCommand}"/>
+                <ImageButton HeightRequest="50" Aspect="AspectFit" Source="arrow_right.png" Command="{Binding NextButtonCommand}"/>
+                <ImageButton HeightRequest="50" Aspect="AspectFit" Source="close.png" Command="{Binding DeleteCardCommand}"/>
             </HorizontalStackLayout>
             <Label Text="{Binding CurrentCardIndex}" Grid.Row="0" HorizontalTextAlignment="Center" FontSize="20" Grid.Column="1"/>
             <HorizontalStackLayout Grid.Row="0" Grid.Column="2" Spacing="15">
-                
+                <ImageButton HeightRequest="50" Aspect="AspectFit" Source="plus.png" Command="{Binding AddCardCommand}"/>
                 <Button Text="Wyjdź" Command="{Binding ExitEditorCommand}"/>
                 <Button Text="Zapisz" Command="{Binding SaveCardsCommand}"/>
-                <ImageButton HeightRequest="10" Source="plus.png" Command="{Binding AddCardCommand}"/>
+                
                 
             </HorizontalStackLayout>
 

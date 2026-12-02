@@ -13,8 +13,7 @@
         <Grid Grid.Row="0" ColumnDefinitions="76,*" ColumnSpacing="10" HeightRequest="82">
             <Border Grid.Column="0" Stroke="{DynamicResource Primary}" StrokeThickness="1"
                     StrokeShape="RoundRectangle 12" Padding="6">
-                <Label Text="logo" HorizontalOptions="Center" VerticalOptions="Center"
-                       FontAttributes="Bold" TextColor="{DynamicResource Primary}" />
+                <Image Source="logo.png" HorizontalOptions="Center" VerticalOptions="Center"/>
             </Border>
             <Border Grid.Column="1" Stroke="{DynamicResource Primary}" StrokeThickness="1"
                     StrokeShape="RoundRectangle 12" Padding="8">
