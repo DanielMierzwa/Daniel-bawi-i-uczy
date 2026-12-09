@@ -53,11 +53,9 @@
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
-                <Button Grid.Row="2" Grid.Column="0" Text="Dodaj materiał" HorizontalOptions="Start"
-                        Command="{Binding AddCommand}" />
-                <Button Grid.Row="2" Grid.Column="1" Text="Edytuj fiszki" HorizontalOptions="Center"
+                <Button Grid.Row="2" Grid.Column="1" Text="Dodaj fiszki" HorizontalOptions="Center"
                          Command="{Binding EditflashcardCommand}" />
-                <Button Grid.Row="2" Grid.Column="2" Text="Edytuj quizy" HorizontalOptions="End"
+                <Button Grid.Row="2" Grid.Column="0" Text="Dodaj quiz" HorizontalOptions="End"
                          Command="{Binding EditquizCommand}" />
 
             </Grid>

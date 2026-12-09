@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net9.0-windows10.0.19041.0</TargetFrameworks>
 		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
 		<!-- <TargetFrameworks>$(TargetFrameworks);net9.0-tizen</TargetFrameworks> -->
 
@@ -83,17 +83,6 @@
 	  </MauiXaml>
 	</ItemGroup>
 
-
-
-	<ItemGroup>
-	  <Compile Remove="C:\Users\KAROL\.nuget\packages\microsoft.windowsappsdk\1.7.250909003\buildTransitive\..\include\MddBootstrapAutoInitializer.cs" />
-	</ItemGroup>
-
-
-
-	<ItemGroup>
-	  <Compile Remove="C:\Users\KAROL\.nuget\packages\microsoft.windowsappsdk\1.7.250909003\buildTransitive\..\include\WindowsAppSDK-VersionInfo.cs" />
-	</ItemGroup>
 
 
 	<!-- Strona MaterialEditPage nie ma viewmodelu (MaterialEditViewModel) i nie jest nigdzie używana - wyłączona z kompilacji, pliki zostają na dysku. -->

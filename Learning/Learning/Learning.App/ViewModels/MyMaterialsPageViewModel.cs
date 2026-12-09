@@ -38,7 +38,7 @@ namespace Learning.App.ViewModels
         {
 
         }
-.
+
         [RelayCommand]
         private async Task EditMaterial(AbstractMaterial material)
         {
