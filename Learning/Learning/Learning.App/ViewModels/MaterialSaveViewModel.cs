@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Text.Json;
 using Learning.App.Models;
+using Learning.App.Views;
 
 namespace Learning.App.ViewModels
 {
@@ -87,6 +88,40 @@ namespace Learning.App.ViewModels
             "Matematyka", "Fizyka", "Chemia", "Język polski", "Język angielski", "Historia", "Informatyka"
         };
 
+        // Przy edycji istniejącego materiału wypełnia formularz jego danymi (wywoływane z OnAppearing strony).
+        public void LoadEdited()
+        {
+            var material = main.EditedMaterial;
+            if (material == null) return;
+
+            Title = material.Title;
+            IsPublic = material.IsPublic;
+
+            int categoryId = material.CategoriesId.Count > 0 ? material.CategoriesId[0] : 0;
+            SelectedCategory = categoryId >= 1 && categoryId <= Categories.Count ? Categories[categoryId - 1] : null;
+        }
+
+        // Edycja istniejącego materiału: po potwierdzeniu zmieniamy dane obiektu i wracamy do listy.
+        private async Task SaveEdited(AbstractMaterial material)
+        {
+            bool yes = await Shell.Current.DisplayAlert("Zapisywanie zmian", "Czy na pewno chcesz zapisać zmiany w tym materiale?", "tak", "nie");
+            if (!yes) return;
+
+            material.SetTitle(Title);
+            material.SetVisibility(IsPublic);
+            material.ResetCategories();
+            material.AddCategoryId(Categories.IndexOf(SelectedCategory!) + 1);
+
+            if (material is QuizMaterial quiz && quizQuestions != null)
+                quiz.ReplaceQuestions(quizQuestions);
+            else if (material is FlashcardsMaterial flashcards && flashcardsList != null)
+                flashcards.ReplaceFlashcards(flashcardsList);
+
+            main.EditedMaterial = null;
+            Reset();
+            await Shell.Current.GoToAsync("///" + nameof(MyMaterialsPage));
+        }
+
         // ----- Komendy -----
         [RelayCommand]
         private async Task Save()
@@ -95,6 +130,12 @@ namespace Learning.App.ViewModels
             if (error != null)
             {
                 await Shell.Current.DisplayAlert("Nie można zapisać", error, "OK");
+                return;
+            }
+
+            if (main.EditedMaterial != null)
+            {
+                await SaveEdited(main.EditedMaterial);
                 return;
             }
 

@@ -13,9 +13,10 @@ namespace Learning.App.Models
         public string[] Answers { get; private set; }
         public int GoodAnswerIndex { get; private set; }
 
-        public Question(string question, string[] answers, int goodAnswerIndex)
+        // nazwy parametrów muszą pasować do właściwości (System.Text.Json używa tego konstruktora)
+        public Question(string quest, string[] answers, int goodAnswerIndex)
         {
-            Quest = question;
+            Quest = quest;
             Answers = answers;
             if (goodAnswerIndex >= answers.Count())
                 throw new GoodAnswerIndexOutOfRangeException(goodAnswerIndex, answers.Count());

@@ -23,12 +23,36 @@
             <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
                 <Label Text="Materiały twoje" FontSize="20" FontAttributes="Bold"
                        TextColor="{DynamicResource Primary}" HorizontalOptions="Center" />
-                <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" HorizontalOptions="Center">
-                    <Label Text="Twoje zestawy, quizy, fiszki i notatki pojawią się tutaj."
-                           HorizontalTextAlignment="Center" />
-                    <Label Text="Lista materiałów — placeholder" FontSize="12" Opacity="0.7"
-                           HorizontalTextAlignment="Center" />
-                </VerticalStackLayout>
+                <CollectionView Grid.Row="1" ItemsSource="{Binding Materials}"
+                                EmptyView="Twoje quizy i fiszki pojawią się tutaj.">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:AbstractMaterial">
+                            <Border Stroke="{DynamicResource Primary}" StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 12" Padding="12">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" />
+                                        <Label Text="{Binding TypeName}" FontSize="12" Opacity="0.7" />
+                                        <Label Text="Prywatny" FontSize="12" Opacity="0.7">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsPublic}" Value="True">
+                                                    <Setter Property="Text" Value="Publiczny" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Text="{Binding CreatorLogin, StringFormat='Stworzono przez {0}'}"
+                                               FontSize="12" Opacity="0.7" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="Edytuj" VerticalOptions="Center"
+                                            Clicked="OnEditClicked" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
                 <Button Grid.Row="2" Grid.Column="0" Text="Dodaj materiał" HorizontalOptions="Start"
                         Command="{Binding AddCommand}" />
                 <Button Grid.Row="2" Grid.Column="1" Text="Edytuj fiszki" HorizontalOptions="Center"

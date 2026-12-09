@@ -8,6 +8,7 @@ using System.Collections.Generic;
 
 public partial class FlashcardEditorViewModel : ObservableObject
 {
+    private readonly MainViewModel main;
     private bool _isInternalUpdate = false;
 
     [ObservableProperty]
@@ -25,13 +26,43 @@ public partial class FlashcardEditorViewModel : ObservableObject
 
     public string CurrentCardIndex => Flashcards?.Count > 0 ? $"{CurrentIndex + 1} / {Flashcards.Count}" : "0 / 0";
 
-    public FlashcardEditorViewModel(List<Flashcard>? existingCards = null)
+    public FlashcardEditorViewModel(MainViewModel main, List<Flashcard>? existingCards = null)
     {
+        this.main = main;
         Flashcards = existingCards ?? new List<Flashcard>();
         if (Flashcards.Count == 0)
         {
             Flashcards.Add(new Flashcard());
         }
+        LoadCardData();
+    }
+
+    // Ładuje do edytora fiszki istniejącego zestawu (null = pusty edytor dla nowego zestawu).
+    // Pracujemy na kopiach, więc oryginał zmieni się dopiero po zatwierdzeniu zapisu.
+    private FlashcardsMaterial? loadedFor;
+
+    // Wywoływane przy pokazaniu strony: jeśli edytor pokazuje dane innego materiału niż edytowany, ładuje właściwy.
+    public void Sync()
+    {
+        var wanted = main.EditedMaterial as FlashcardsMaterial;
+        if (wanted != loadedFor)
+            Load(wanted);
+    }
+
+    public void Load(FlashcardsMaterial? material)
+    {
+        loadedFor = material;
+        var cards = new List<Flashcard>();
+        if (material != null)
+        {
+            for (int i = 0; i < material.GetFlashcardCount(); i++)
+                cards.Add(material.GetFlashcardFromIndex(i).Copy());
+        }
+        if (cards.Count == 0)
+            cards.Add(new Flashcard());
+
+        Flashcards = cards;
+        CurrentIndex = 0;
         LoadCardData();
     }
 
@@ -149,7 +180,16 @@ public partial class FlashcardEditorViewModel : ObservableObject
             "Nie");
         if (answer)
         {
-         await Shell.Current.GoToAsync("..");
+            if (main.EditedMaterial != null)
+            {
+                // edycja istniejącego materiału - wracamy do listy materiałów
+                main.EditedMaterial = null;
+                await Shell.Current.GoToAsync("///" + nameof(MyMaterialsPage));
+            }
+            else
+            {
+                await Shell.Current.GoToAsync("..");
+            }
         }
     }
 }

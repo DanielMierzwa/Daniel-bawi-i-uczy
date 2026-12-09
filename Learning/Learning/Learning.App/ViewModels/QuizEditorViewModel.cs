@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using Learning.App.Models;
+using Learning.App.Views;
 
 namespace Learning.App.ViewModels
 {
@@ -49,6 +50,32 @@ namespace Learning.App.ViewModels
 
         private static Question NewQuestion() => new Question("", new[] { "", "" }, -1);
 
+        // Ładuje do edytora pytania istniejącego quizu (null = pusty edytor dla nowego quizu).
+        private QuizMaterial? loadedFor;
+
+        // Wywoływane przy pokazaniu strony: jeśli edytor pokazuje dane innego materiału niż edytowany, ładuje właściwy.
+        public void Sync()
+        {
+            var wanted = main.EditedMaterial as QuizMaterial;
+            if (wanted != loadedFor)
+                Load(wanted);
+        }
+
+        public void Load(QuizMaterial? material)
+        {
+            loadedFor = material;
+            questions = new();
+            if (material != null)
+            {
+                for (int i = 0; i < material.GetQuestionCount(); i++)
+                    questions.Add(material.GetQuestionFromIndex(i));
+            }
+            if (questions.Count == 0)
+                questions.Add(NewQuestion());
+            currentIndex = 0;
+            Show();
+        }
+
         // pytanie z ekranu -> Question na liście
         private void Commit()
         {
@@ -71,10 +98,20 @@ namespace Learning.App.ViewModels
             }
             AnswerCount = q.Answers.Length;
 
+            RefreshAnswers();
+
             QuestionCounterText = $"pytanie {currentIndex + 1} / {questions.Count}";
             PreviousQuestionCommand.NotifyCanExecuteChanged();
             NextQuestionCommand.NotifyCanExecuteChanged();
             DeleteQuestionCommand.NotifyCanExecuteChanged();
+        }
+
+        // Pola odpowiedzi są podpięte przez indeks kolekcji (AnswerTexts[0]), a MAUI nie odświeża takiego
+        // bindingu po zmianie elementu kolekcji - dlatego wymuszamy odświeżenie całej ścieżki.
+        private void RefreshAnswers()
+        {
+            OnPropertyChanged(nameof(AnswerTexts));
+            OnPropertyChanged(nameof(AnswerCorrect));
         }
 
         // ----- pytania -----
@@ -136,6 +173,7 @@ namespace Learning.App.ViewModels
             AnswerCorrect.RemoveAt(index);
             AnswerCorrect.Add(false);
             AnswerCount--;
+            RefreshAnswers();
         }
         private bool CanDeleteAnswer() => AnswerCount > 1;
 
@@ -146,8 +184,12 @@ namespace Learning.App.ViewModels
             bool yes = await Shell.Current.DisplayAlert("Wyjście", "Czy na pewno chcesz wyjść bez zapisywania? Twoje zmiany zostaną usunięte.", "tak", "nie");
             if (!yes) return;
 
+            // przy edycji istniejącego materiału wracamy do listy materiałów
+            bool wasEditing = main.EditedMaterial != null;
+            main.EditedMaterial = null;
+
             Reset();
-            await Shell.Current.GoToAsync("//MainPage");
+            await Shell.Current.GoToAsync(wasEditing ? "///" + nameof(MyMaterialsPage) : "//MainPage");
         }
 
         [RelayCommand]
