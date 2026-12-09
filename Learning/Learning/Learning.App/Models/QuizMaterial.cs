@@ -14,7 +14,6 @@ namespace Learning.App.Models
 
         public override string TypeName => "Quiz";
 
-        // podmienia wszystkie pytania (używane przy edycji istniejącego quizu)
         public void ReplaceQuestions(List<Question> newQuestions)
         {
             questions = new List<Question>(newQuestions);

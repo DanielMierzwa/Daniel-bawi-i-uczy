@@ -20,7 +20,7 @@ namespace Learning.App.Models
             : base(id, isPublic, creatorLogin, title, categoriesId) { currentFlashCardIndex = 0; }
         public override string TypeName => "Fiszki";
 
-        // podmienia wszystkie fiszki (używane przy edycji istniejącego zestawu)
+
         public void ReplaceFlashcards(List<Flashcard> newFlashcards)
         {
             flashcards = new List<Flashcard>(newFlashcards);

@@ -31,7 +31,7 @@ namespace Learning.App.ViewModels
             "Matematyka", "Fizyka", "Chemia", "Język polski", "Język angielski", "Historia", "Informatyka"
         };
 
-        // ----- pytanie na ekranie -----
+
         [ObservableProperty] private string questionCounterText = "pytanie 1 / 1";
         [ObservableProperty] private string questionText = "";
 
@@ -50,10 +50,10 @@ namespace Learning.App.ViewModels
 
         private static Question NewQuestion() => new Question("", new[] { "", "" }, -1);
 
-        // Ładuje do edytora pytania istniejącego quizu (null = pusty edytor dla nowego quizu).
+
         private QuizMaterial? loadedFor;
 
-        // Wywoływane przy pokazaniu strony: jeśli edytor pokazuje dane innego materiału niż edytowany, ładuje właściwy.
+
         public void Sync()
         {
             var wanted = main.EditedMaterial as QuizMaterial;
@@ -76,7 +76,7 @@ namespace Learning.App.ViewModels
             Show();
         }
 
-        // pytanie z ekranu -> Question na liście
+
         private void Commit()
         {
             string[] answers = AnswerTexts.Take(AnswerCount).ToArray();
@@ -106,15 +106,14 @@ namespace Learning.App.ViewModels
             DeleteQuestionCommand.NotifyCanExecuteChanged();
         }
 
-        // Pola odpowiedzi są podpięte przez indeks kolekcji (AnswerTexts[0]), a MAUI nie odświeża takiego
-        // bindingu po zmianie elementu kolekcji - dlatego wymuszamy odświeżenie całej ścieżki.
+
         private void RefreshAnswers()
         {
             OnPropertyChanged(nameof(AnswerTexts));
             OnPropertyChanged(nameof(AnswerCorrect));
         }
 
-        // ----- pytania -----
+
         [RelayCommand(CanExecute = nameof(CanGoPrevious))]
         private void PreviousQuestion()
         {
@@ -154,7 +153,7 @@ namespace Learning.App.ViewModels
         }
         private bool CanDeleteQuestion() => questions.Count > 1;
 
-        // ----- odpowiedzi -----
+
         [RelayCommand(CanExecute = nameof(CanAddAnswer))]
         private void AddAnswer()
         {
@@ -177,14 +176,12 @@ namespace Learning.App.ViewModels
         }
         private bool CanDeleteAnswer() => AnswerCount > 1;
 
-        // ----- przejścia między stronami -----
         [RelayCommand]
         private async Task Exit()
         {
             bool yes = await Shell.Current.DisplayAlert("Wyjście", "Czy na pewno chcesz wyjść bez zapisywania? Twoje zmiany zostaną usunięte.", "tak", "nie");
             if (!yes) return;
 
-            // przy edycji istniejącego materiału wracamy do listy materiałów
             bool wasEditing = main.EditedMaterial != null;
             main.EditedMaterial = null;
 
@@ -197,7 +194,6 @@ namespace Learning.App.ViewModels
         {
             Commit();
 
-            // Waliduj przed przejściem do strony zapisu
             string? error = Validate();
             if (error != null)
             {
@@ -205,7 +201,6 @@ namespace Learning.App.ViewModels
                 return;
             }
 
-            // Serializuj pytania do JSON
             var questionsJson = JsonSerializer.Serialize(questions);
             var queryParameter = $"materialType=quiz&quizTitle={Uri.EscapeDataString(QuizTitle)}&selectedCategory={Uri.EscapeDataString(SelectedCategory ?? "")}&description={Uri.EscapeDataString(Description)}&questions={Uri.EscapeDataString(questionsJson)}";
 
@@ -218,7 +213,7 @@ namespace Learning.App.ViewModels
             await Shell.Current.GoToAsync("//QuizEditorPage");
         }
 
-        // ----- walidacja -----
+
         private string? Validate()
         {
             //if (string.IsNullOrWhiteSpace(QuizTitle))

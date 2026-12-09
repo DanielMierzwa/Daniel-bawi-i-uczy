@@ -12,7 +12,6 @@ namespace Learning.App.ViewModels
         private readonly QuizEditorViewModel quizEditor;
         private readonly FlashcardEditorViewModel flashcardEditor;
 
-        // lista wyświetlana w CollectionView
         public ObservableCollection<AbstractMaterial> Materials => main.Materials;
 
         public MyMaterialsPageViewModel(MainViewModel main, QuizEditorViewModel quizEditor, FlashcardEditorViewModel flashcardEditor)
@@ -39,8 +38,7 @@ namespace Learning.App.ViewModels
         {
 
         }
-
-        // Edycja istniejącego materiału: ładujemy go do odpowiedniego edytora i przechodzimy na jego stronę.
+.
         [RelayCommand]
         private async Task EditMaterial(AbstractMaterial material)
         {
@@ -58,7 +56,6 @@ namespace Learning.App.ViewModels
             }
         }
 
-        // Przyciski tworzenia nowych materiałów: edytor startuje pusty.
         [RelayCommand]
         private async Task Editflashcard() 
         {

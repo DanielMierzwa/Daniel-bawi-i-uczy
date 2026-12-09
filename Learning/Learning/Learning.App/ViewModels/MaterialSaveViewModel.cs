@@ -6,10 +6,7 @@ using Learning.App.Views;
 
 namespace Learning.App.ViewModels
 {
-    /// <summary>
-    /// Ujednolicony viewmodel dla zapisu zarówno QuizMaterial jak i FlashcardsMaterial.
-    /// Odbiera dane przez QueryProperty z nawigacji.
-    /// </summary>
+
     [QueryProperty(nameof(MaterialType), "materialType")]
     [QueryProperty(nameof(Title), "quizTitle")]
     [QueryProperty(nameof(SelectedCategory), "selectedCategory")]
@@ -20,7 +17,6 @@ namespace Learning.App.ViewModels
     {
         private readonly MainViewModel main;
 
-        // Przechowywane obiekty po zapisaniu
         private AbstractMaterial? savedMaterial = null;
         private List<Question>? quizQuestions = null;
         private List<Flashcard>? flashcardsList = null;
@@ -30,7 +26,6 @@ namespace Learning.App.ViewModels
             this.main = main;
         }
 
-        // ----- Observable Properties -----
         [ObservableProperty]
         private string materialType = "quiz";
 
@@ -88,7 +83,6 @@ namespace Learning.App.ViewModels
             "Matematyka", "Fizyka", "Chemia", "Język polski", "Język angielski", "Historia", "Informatyka"
         };
 
-        // Przy edycji istniejącego materiału wypełnia formularz jego danymi (wywoływane z OnAppearing strony).
         public void LoadEdited()
         {
             var material = main.EditedMaterial;
@@ -101,7 +95,7 @@ namespace Learning.App.ViewModels
             SelectedCategory = categoryId >= 1 && categoryId <= Categories.Count ? Categories[categoryId - 1] : null;
         }
 
-        // Edycja istniejącego materiału: po potwierdzeniu zmieniamy dane obiektu i wracamy do listy.
+
         private async Task SaveEdited(AbstractMaterial material)
         {
             bool yes = await Shell.Current.DisplayAlert("Zapisywanie zmian", "Czy na pewno chcesz zapisać zmiany w tym materiale?", "tak", "nie");
@@ -122,7 +116,6 @@ namespace Learning.App.ViewModels
             await Shell.Current.GoToAsync("///" + nameof(MyMaterialsPage));
         }
 
-        // ----- Komendy -----
         [RelayCommand]
         private async Task Save()
         {
@@ -194,7 +187,7 @@ namespace Learning.App.ViewModels
             await Shell.Current.GoToAsync("..");
         }
 
-        // ----- Walidacja -----
+ 
         private string? Validate()
         {
             if (string.IsNullOrWhiteSpace(title))
@@ -206,7 +199,7 @@ namespace Learning.App.ViewModels
             return null;
         }
 
-        // ----- Reset -----
+
         private void Reset()
         {
             Title = "";
@@ -220,7 +213,6 @@ namespace Learning.App.ViewModels
             FlashcardsJson = "";
         }
 
-        // ----- Pobranie zapisanego materiału -----
         public AbstractMaterial? GetSavedMaterial()
         {
             return savedMaterial;

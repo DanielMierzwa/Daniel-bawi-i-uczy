@@ -13,7 +13,7 @@ namespace Learning.App.Models
         public string[] Answers { get; private set; }
         public int GoodAnswerIndex { get; private set; }
 
-        // nazwy parametrów muszą pasować do właściwości (System.Text.Json używa tego konstruktora)
+
         public Question(string quest, string[] answers, int goodAnswerIndex)
         {
             Quest = quest;

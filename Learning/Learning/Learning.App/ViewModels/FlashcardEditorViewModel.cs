@@ -37,11 +37,10 @@ public partial class FlashcardEditorViewModel : ObservableObject
         LoadCardData();
     }
 
-    // Ładuje do edytora fiszki istniejącego zestawu (null = pusty edytor dla nowego zestawu).
-    // Pracujemy na kopiach, więc oryginał zmieni się dopiero po zatwierdzeniu zapisu.
+
     private FlashcardsMaterial? loadedFor;
 
-    // Wywoływane przy pokazaniu strony: jeśli edytor pokazuje dane innego materiału niż edytowany, ładuje właściwy.
+
     public void Sync()
     {
         var wanted = main.EditedMaterial as FlashcardsMaterial;
@@ -145,14 +144,14 @@ public partial class FlashcardEditorViewModel : ObservableObject
     [RelayCommand]
     private async Task SaveCards()
     {
-        // Waliduj fiszki przed przejściem
+
         if (Flashcards == null || Flashcards.Count == 0)
         {
             await Application.Current!.MainPage!.DisplayAlert("Błąd", "Brak fiszek do zapisania!", "OK");
             return;
         }
 
-        // Sprawdź czy wszystkie fiszki mają front i back
+
         foreach (var card in Flashcards)
         {
             if (string.IsNullOrWhiteSpace(card.Front) || string.IsNullOrWhiteSpace(card.Back))
@@ -162,7 +161,6 @@ public partial class FlashcardEditorViewModel : ObservableObject
             }
         }
 
-        // Serializuj fiszki do JSON
         var flashcardsJson = System.Text.Json.JsonSerializer.Serialize(Flashcards);
         var queryParameter = $"materialType=flashcard&flashcards={Uri.EscapeDataString(flashcardsJson)}";
 
@@ -182,7 +180,6 @@ public partial class FlashcardEditorViewModel : ObservableObject
         {
             if (main.EditedMaterial != null)
             {
-                // edycja istniejącego materiału - wracamy do listy materiałów
                 main.EditedMaterial = null;
                 await Shell.Current.GoToAsync("///" + nameof(MyMaterialsPage));
             }
