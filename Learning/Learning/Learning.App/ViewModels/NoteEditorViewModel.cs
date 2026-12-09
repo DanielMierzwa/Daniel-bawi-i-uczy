@@ -34,7 +34,7 @@ namespace Learning.App.ViewModels
                 return;
             }
 
-            _dbContext.Notes.Add(new Data.Models.Note { Title = title, Content = content, CreatedAt = DateTime.Now, UserId = 1, SubjectId = 1 });
+            _dbContext.Notes.Add(new Data.Models.Note { Title = title, Content = content, CreatedAt = DateTime.Now, UserId = 1 });
             await _dbContext.SaveChangesAsync();
 
             await Shell.Current.DisplayAlert("Rejestracja", "Konto zostało utworzone.", "OK");
