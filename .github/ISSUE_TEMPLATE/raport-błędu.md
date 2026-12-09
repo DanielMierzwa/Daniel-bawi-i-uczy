@@ -2,8 +2,9 @@
 name: Raport błędu
 about: Jakie miałeś problemy?
 title: Błąd
-labels: ''
+labels: bug
 assignees: ''
+type: Bug
 
 ---
 
