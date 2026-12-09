@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using Learning.App.Models;
+using Learning.App.Views;
 
 namespace Learning.App.ViewModels
 {
@@ -30,7 +31,7 @@ namespace Learning.App.ViewModels
             "Matematyka", "Fizyka", "Chemia", "Język polski", "Język angielski", "Historia", "Informatyka"
         };
 
-        // ----- pytanie na ekranie -----
+
         [ObservableProperty] private string questionCounterText = "pytanie 1 / 1";
         [ObservableProperty] private string questionText = "";
 
@@ -49,7 +50,33 @@ namespace Learning.App.ViewModels
 
         private static Question NewQuestion() => new Question("", new[] { "", "" }, -1);
 
-        // pytanie z ekranu -> Question na liście
+
+        private QuizMaterial? loadedFor;
+
+
+        public void Sync()
+        {
+            var wanted = main.EditedMaterial as QuizMaterial;
+            if (wanted != loadedFor)
+                Load(wanted);
+        }
+
+        public void Load(QuizMaterial? material)
+        {
+            loadedFor = material;
+            questions = new();
+            if (material != null)
+            {
+                for (int i = 0; i < material.GetQuestionCount(); i++)
+                    questions.Add(material.GetQuestionFromIndex(i));
+            }
+            if (questions.Count == 0)
+                questions.Add(NewQuestion());
+            currentIndex = 0;
+            Show();
+        }
+
+
         private void Commit()
         {
             string[] answers = AnswerTexts.Take(AnswerCount).ToArray();
@@ -71,13 +98,22 @@ namespace Learning.App.ViewModels
             }
             AnswerCount = q.Answers.Length;
 
+            RefreshAnswers();
+
             QuestionCounterText = $"pytanie {currentIndex + 1} / {questions.Count}";
             PreviousQuestionCommand.NotifyCanExecuteChanged();
             NextQuestionCommand.NotifyCanExecuteChanged();
             DeleteQuestionCommand.NotifyCanExecuteChanged();
         }
 
-        // ----- pytania -----
+
+        private void RefreshAnswers()
+        {
+            OnPropertyChanged(nameof(AnswerTexts));
+            OnPropertyChanged(nameof(AnswerCorrect));
+        }
+
+
         [RelayCommand(CanExecute = nameof(CanGoPrevious))]
         private void PreviousQuestion()
         {
@@ -117,7 +153,7 @@ namespace Learning.App.ViewModels
         }
         private bool CanDeleteQuestion() => questions.Count > 1;
 
-        // ----- odpowiedzi -----
+
         [RelayCommand(CanExecute = nameof(CanAddAnswer))]
         private void AddAnswer()
         {
@@ -136,18 +172,21 @@ namespace Learning.App.ViewModels
             AnswerCorrect.RemoveAt(index);
             AnswerCorrect.Add(false);
             AnswerCount--;
+            RefreshAnswers();
         }
         private bool CanDeleteAnswer() => AnswerCount > 1;
 
-        // ----- przejścia między stronami -----
         [RelayCommand]
         private async Task Exit()
         {
             bool yes = await Shell.Current.DisplayAlert("Wyjście", "Czy na pewno chcesz wyjść bez zapisywania? Twoje zmiany zostaną usunięte.", "tak", "nie");
             if (!yes) return;
 
+            bool wasEditing = main.EditedMaterial != null;
+            main.EditedMaterial = null;
+
             Reset();
-            await Shell.Current.GoToAsync("//MainPage");
+            await Shell.Current.GoToAsync(wasEditing ? "///" + nameof(MyMaterialsPage) : "//MainPage");
         }
 
         [RelayCommand]
@@ -155,7 +194,6 @@ namespace Learning.App.ViewModels
         {
             Commit();
 
-            // Waliduj przed przejściem do strony zapisu
             string? error = Validate();
             if (error != null)
             {
@@ -163,7 +201,6 @@ namespace Learning.App.ViewModels
                 return;
             }
 
-            // Serializuj pytania do JSON
             var questionsJson = JsonSerializer.Serialize(questions);
             var queryParameter = $"materialType=quiz&quizTitle={Uri.EscapeDataString(QuizTitle)}&selectedCategory={Uri.EscapeDataString(SelectedCategory ?? "")}&description={Uri.EscapeDataString(Description)}&questions={Uri.EscapeDataString(questionsJson)}";
 
@@ -176,7 +213,7 @@ namespace Learning.App.ViewModels
             await Shell.Current.GoToAsync("//QuizEditorPage");
         }
 
-        // ----- walidacja -----
+
         private string? Validate()
         {
             //if (string.IsNullOrWhiteSpace(QuizTitle))

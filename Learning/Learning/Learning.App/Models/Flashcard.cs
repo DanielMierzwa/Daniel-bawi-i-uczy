@@ -8,8 +8,8 @@ namespace Learning.App.Models
 {
     public class Flashcard
     {
-        public string Front;
-        public string Back;
+        public string Front { get; set; }
+        public string Back { get; set; }
 
         public Flashcard Copy()
         {

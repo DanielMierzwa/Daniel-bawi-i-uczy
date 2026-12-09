@@ -2,13 +2,11 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Text.Json;
 using Learning.App.Models;
+using Learning.App.Views;
 
 namespace Learning.App.ViewModels
 {
-    /// <summary>
-    /// Ujednolicony viewmodel dla zapisu zarówno QuizMaterial jak i FlashcardsMaterial.
-    /// Odbiera dane przez QueryProperty z nawigacji.
-    /// </summary>
+
     [QueryProperty(nameof(MaterialType), "materialType")]
     [QueryProperty(nameof(Title), "quizTitle")]
     [QueryProperty(nameof(SelectedCategory), "selectedCategory")]
@@ -19,7 +17,6 @@ namespace Learning.App.ViewModels
     {
         private readonly MainViewModel main;
 
-        // Przechowywane obiekty po zapisaniu
         private AbstractMaterial? savedMaterial = null;
         private List<Question>? quizQuestions = null;
         private List<Flashcard>? flashcardsList = null;
@@ -29,7 +26,6 @@ namespace Learning.App.ViewModels
             this.main = main;
         }
 
-        // ----- Observable Properties -----
         [ObservableProperty]
         private string materialType = "quiz";
 
@@ -87,7 +83,39 @@ namespace Learning.App.ViewModels
             "Matematyka", "Fizyka", "Chemia", "Język polski", "Język angielski", "Historia", "Informatyka"
         };
 
-        // ----- Komendy -----
+        public void LoadEdited()
+        {
+            var material = main.EditedMaterial;
+            if (material == null) return;
+
+            Title = material.Title;
+            IsPublic = material.IsPublic;
+
+            int categoryId = material.CategoriesId.Count > 0 ? material.CategoriesId[0] : 0;
+            SelectedCategory = categoryId >= 1 && categoryId <= Categories.Count ? Categories[categoryId - 1] : null;
+        }
+
+
+        private async Task SaveEdited(AbstractMaterial material)
+        {
+            bool yes = await Shell.Current.DisplayAlert("Zapisywanie zmian", "Czy na pewno chcesz zapisać zmiany w tym materiale?", "tak", "nie");
+            if (!yes) return;
+
+            material.SetTitle(Title);
+            material.SetVisibility(IsPublic);
+            material.ResetCategories();
+            material.AddCategoryId(Categories.IndexOf(SelectedCategory!) + 1);
+
+            if (material is QuizMaterial quiz && quizQuestions != null)
+                quiz.ReplaceQuestions(quizQuestions);
+            else if (material is FlashcardsMaterial flashcards && flashcardsList != null)
+                flashcards.ReplaceFlashcards(flashcardsList);
+
+            main.EditedMaterial = null;
+            Reset();
+            await Shell.Current.GoToAsync("///" + nameof(MyMaterialsPage));
+        }
+
         [RelayCommand]
         private async Task Save()
         {
@@ -95,6 +123,12 @@ namespace Learning.App.ViewModels
             if (error != null)
             {
                 await Shell.Current.DisplayAlert("Nie można zapisać", error, "OK");
+                return;
+            }
+
+            if (main.EditedMaterial != null)
+            {
+                await SaveEdited(main.EditedMaterial);
                 return;
             }
 
@@ -153,7 +187,7 @@ namespace Learning.App.ViewModels
             await Shell.Current.GoToAsync("..");
         }
 
-        // ----- Walidacja -----
+ 
         private string? Validate()
         {
             if (string.IsNullOrWhiteSpace(title))
@@ -165,7 +199,7 @@ namespace Learning.App.ViewModels
             return null;
         }
 
-        // ----- Reset -----
+
         private void Reset()
         {
             Title = "";
@@ -179,7 +213,6 @@ namespace Learning.App.ViewModels
             FlashcardsJson = "";
         }
 
-        // ----- Pobranie zapisanego materiału -----
         public AbstractMaterial? GetSavedMaterial()
         {
             return savedMaterial;

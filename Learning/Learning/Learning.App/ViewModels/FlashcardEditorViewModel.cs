@@ -8,6 +8,7 @@ using System.Collections.Generic;
 
 public partial class FlashcardEditorViewModel : ObservableObject
 {
+    private readonly MainViewModel main;
     private bool _isInternalUpdate = false;
 
     [ObservableProperty]
@@ -25,13 +26,42 @@ public partial class FlashcardEditorViewModel : ObservableObject
 
     public string CurrentCardIndex => Flashcards?.Count > 0 ? $"{CurrentIndex + 1} / {Flashcards.Count}" : "0 / 0";
 
-    public FlashcardEditorViewModel(List<Flashcard>? existingCards = null)
+    public FlashcardEditorViewModel(MainViewModel main, List<Flashcard>? existingCards = null)
     {
+        this.main = main;
         Flashcards = existingCards ?? new List<Flashcard>();
         if (Flashcards.Count == 0)
         {
             Flashcards.Add(new Flashcard());
         }
+        LoadCardData();
+    }
+
+
+    private FlashcardsMaterial? loadedFor;
+
+
+    public void Sync()
+    {
+        var wanted = main.EditedMaterial as FlashcardsMaterial;
+        if (wanted != loadedFor)
+            Load(wanted);
+    }
+
+    public void Load(FlashcardsMaterial? material)
+    {
+        loadedFor = material;
+        var cards = new List<Flashcard>();
+        if (material != null)
+        {
+            for (int i = 0; i < material.GetFlashcardCount(); i++)
+                cards.Add(material.GetFlashcardFromIndex(i).Copy());
+        }
+        if (cards.Count == 0)
+            cards.Add(new Flashcard());
+
+        Flashcards = cards;
+        CurrentIndex = 0;
         LoadCardData();
     }
 
@@ -114,14 +144,14 @@ public partial class FlashcardEditorViewModel : ObservableObject
     [RelayCommand]
     private async Task SaveCards()
     {
-        // Waliduj fiszki przed przejściem
+
         if (Flashcards == null || Flashcards.Count == 0)
         {
             await Application.Current!.MainPage!.DisplayAlert("Błąd", "Brak fiszek do zapisania!", "OK");
             return;
         }
 
-        // Sprawdź czy wszystkie fiszki mają front i back
+
         foreach (var card in Flashcards)
         {
             if (string.IsNullOrWhiteSpace(card.Front) || string.IsNullOrWhiteSpace(card.Back))
@@ -131,7 +161,6 @@ public partial class FlashcardEditorViewModel : ObservableObject
             }
         }
 
-        // Serializuj fiszki do JSON
         var flashcardsJson = System.Text.Json.JsonSerializer.Serialize(Flashcards);
         var queryParameter = $"materialType=flashcard&flashcards={Uri.EscapeDataString(flashcardsJson)}";
 
@@ -149,7 +178,15 @@ public partial class FlashcardEditorViewModel : ObservableObject
             "Nie");
         if (answer)
         {
-         await Shell.Current.GoToAsync("..");
+            if (main.EditedMaterial != null)
+            {
+                main.EditedMaterial = null;
+                await Shell.Current.GoToAsync("///" + nameof(MyMaterialsPage));
+            }
+            else
+            {
+                await Shell.Current.GoToAsync("..");
+            }
         }
     }
 }

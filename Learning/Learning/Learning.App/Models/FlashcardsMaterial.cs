@@ -18,6 +18,15 @@ namespace Learning.App.Models
 
         public FlashcardsMaterial(int id, bool isPublic, string creatorLogin, string title, List<int> categoriesId) 
             : base(id, isPublic, creatorLogin, title, categoriesId) { currentFlashCardIndex = 0; }
+        public override string TypeName => "Fiszki";
+
+
+        public void ReplaceFlashcards(List<Flashcard> newFlashcards)
+        {
+            flashcards = new List<Flashcard>(newFlashcards);
+            reviews = null;
+        }
+
         public void ReturnFlashcard(Flashcard f)
         {
             reviews.Insert(0, f);

@@ -21,6 +21,8 @@ namespace Learning.App.ViewModels
   
         public ObservableCollection<AbstractMaterial> Materials { get; set; } = new();
 
+        public AbstractMaterial? EditedMaterial { get; set; }
+
         private readonly AuthService _authService;
         public MainViewModel(AuthService authService)
         {

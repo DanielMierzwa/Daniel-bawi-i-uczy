@@ -84,4 +84,13 @@
 	</ItemGroup>
 
 
+
+	<!-- Strona MaterialEditPage nie ma viewmodelu (MaterialEditViewModel) i nie jest nigdzie używana - wyłączona z kompilacji, pliki zostają na dysku. -->
+	<ItemGroup>
+	  <Compile Remove="Views\MaterialEditPage.xaml.cs" />
+	  <MauiXaml Remove="Views\MaterialEditPage.xaml" />
+	  <None Include="Views\MaterialEditPage.xaml" />
+	  <None Include="Views\MaterialEditPage.xaml.cs" />
+	</ItemGroup>
+
 </Project>
