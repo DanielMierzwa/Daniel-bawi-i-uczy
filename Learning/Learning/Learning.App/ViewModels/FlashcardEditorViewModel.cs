@@ -125,6 +125,7 @@ public partial class FlashcardEditorViewModel : ObservableObject
         foreach (var card in Flashcards)
         {
             if (string.IsNullOrWhiteSpace(card.Front) || string.IsNullOrWhiteSpace(card.Back))
+                // messagebox error
             {
                 await Application.Current!.MainPage!.DisplayAlert("Błąd", "Wszystkie fiszki muszą mieć front i back", "OK");
                 return;
@@ -149,7 +150,7 @@ public partial class FlashcardEditorViewModel : ObservableObject
             "Nie");
         if (answer)
         {
-         await Shell.Current.GoToAsync("..");
+         await Shell.Current.GoToAsync("MainPage");
         }
     }
 }

@@ -71,8 +71,9 @@
         <Setter Property="Color" Value="{StaticResource BrandPrimary}" />
         <Setter Property="MinimumHeightRequest" Value="44" />
         <Setter Property="MinimumWidthRequest" Value="44" />
+        <Setter Property="Margin" Value="0"/>
     </Style>
-
+pa
     <Style TargetType="DatePicker">
         <Setter Property="TextColor" Value="{StaticResource BrandText}" />
         <Setter Property="BackgroundColor" Value="Transparent" />

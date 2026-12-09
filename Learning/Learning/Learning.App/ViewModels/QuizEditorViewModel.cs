@@ -18,6 +18,7 @@ namespace Learning.App.ViewModels
         public QuizEditorViewModel(MainViewModel main)
         {
             this.main = main;
+
         }
 
         // ----- strona zapisu -----
@@ -41,8 +42,8 @@ namespace Learning.App.ViewModels
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsAnswer2Visible), nameof(IsAnswer3Visible), nameof(IsAnswer4Visible))]
         [NotifyCanExecuteChangedFor(nameof(AddAnswerCommand), nameof(DeleteAnswerCommand))]
-        private int answerCount = 2;
-
+        private int answerCount = 4;
+        
         public bool IsAnswer2Visible => AnswerCount >= 2;
         public bool IsAnswer3Visible => AnswerCount >= 3;
         public bool IsAnswer4Visible => AnswerCount >= 4;
@@ -70,6 +71,7 @@ namespace Learning.App.ViewModels
                 AnswerCorrect[i] = i == q.GoodAnswerIndex;
             }
             AnswerCount = q.Answers.Length;
+            
 
             QuestionCounterText = $"pytanie {currentIndex + 1} / {questions.Count}";
             PreviousQuestionCommand.NotifyCanExecuteChanged();
@@ -137,7 +139,7 @@ namespace Learning.App.ViewModels
             AnswerCorrect.Add(false);
             AnswerCount--;
         }
-        private bool CanDeleteAnswer() => AnswerCount > 1;
+        private bool CanDeleteAnswer() => AnswerCount > 2;
 
         // ----- przejścia między stronami -----
         [RelayCommand]
