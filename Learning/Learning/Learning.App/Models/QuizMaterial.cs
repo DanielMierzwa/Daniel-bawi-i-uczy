@@ -12,6 +12,13 @@ namespace Learning.App.Models
         public QuizMaterial(int id, bool isPublic, string creatorLogin, string title, List<int> categoriesId)
             : base(id, isPublic, creatorLogin, title, categoriesId) { }
 
+        public override string TypeName => "Quiz";
+
+        public void ReplaceQuestions(List<Question> newQuestions)
+        {
+            questions = new List<Question>(newQuestions);
+        }
+
         public void AddQuestion(Question q)
         {
             questions.Add(q);

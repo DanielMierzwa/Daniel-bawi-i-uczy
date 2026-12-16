@@ -3,9 +3,17 @@ namespace Learning.App.Views;
 
 public partial class FlashcardEditorPage : ContentPage
 {
+	private readonly FlashcardEditorViewModel _vm;
+
 	public FlashcardEditorPage(FlashcardEditorViewModel vm)
 	{
 		InitializeComponent();
-		BindingContext = vm;
+		BindingContext = _vm = vm;
+	}
+
+	protected override void OnAppearing()
+	{
+		base.OnAppearing();
+		_vm.Sync();
 	}
 }

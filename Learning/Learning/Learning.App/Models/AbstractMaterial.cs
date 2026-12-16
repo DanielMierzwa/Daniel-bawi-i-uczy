@@ -1,5 +1,6 @@
 ﻿using Learning.App.Models.Exceptions;
 using System;
+using System.ComponentModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,12 +8,27 @@ using System.Threading.Tasks;
 
 namespace Learning.App.Models
 {
-    public abstract class AbstractMaterial
+    public abstract class AbstractMaterial : INotifyPropertyChanged
     {
+        public event PropertyChangedEventHandler? PropertyChanged;
+
         protected int id;
-        public bool IsPublic { get; protected set; }
+
+        private bool isPublic;
+        public bool IsPublic
+        {
+            get => isPublic;
+            protected set { isPublic = value; PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsPublic))); }
+        }
+
         public string CreatorLogin { get; protected set; }
-        public string Title { get; protected set; }
+
+        private string title;
+        public string Title
+        {
+            get => title;
+            protected set { title = value; PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Title))); }
+        }
         public DateTime CreationData { get; protected set; }
         public List<int> CategoriesId { get; protected set; }
 
@@ -26,7 +42,14 @@ namespace Learning.App.Models
             CategoriesId = categoriesId;
         }
 
+        public abstract string TypeName { get; } // nazwa typu do wyświetlania na liście
+
         public abstract void Delete();// to jest tutaj tylko dlatego że mieliśmy to w diagramie klas
+        public void SetTitle(string title)
+        {
+            Title = title;
+        }
+
         public void SetVisibility(bool isPublic)
         {
             IsPublic = isPublic;
