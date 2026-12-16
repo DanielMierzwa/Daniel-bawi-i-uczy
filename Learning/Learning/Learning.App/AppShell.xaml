@@ -60,5 +60,9 @@
         Title="Edytor notatek"
         ContentTemplate="{DataTemplate views:NoteEditorPage}"
         Route="NoteEditorPage" />
+    <ShellContent
+        Title="Notatki"
+        ContentTemplate="{DataTemplate views:NotesPage}"
+        Route="NotesPage" />
 
 </Shell>

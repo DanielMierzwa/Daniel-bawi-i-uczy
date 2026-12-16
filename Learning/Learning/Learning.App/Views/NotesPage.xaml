@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Learning.App.Views.NotesPage"
+             xmlns:vm="clr-namespace:Learning.App.ViewModels"
+             x:DataType="vm:NotesViewModel"
+             Title="NotesPage">
+    <VerticalStackLayout>
+        <CollectionView ItemsSource="{Binding NotesTitles}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding . }"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

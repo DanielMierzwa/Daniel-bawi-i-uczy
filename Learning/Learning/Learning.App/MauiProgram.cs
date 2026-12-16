@@ -46,6 +46,9 @@ namespace Learning.App
             builder.Services.AddSingleton<RegisterPageViewModel>();
             builder.Services.AddTransient<NoteEditorPage>();
             builder.Services.AddTransient<NoteEditorViewModel>();
+            builder.Services.AddTransient<NotesPage>();
+            builder.Services.AddTransient<NotesViewModel>();
+
             builder.Services.AddSingleton<AuthService>();
 
             var app = builder.Build();

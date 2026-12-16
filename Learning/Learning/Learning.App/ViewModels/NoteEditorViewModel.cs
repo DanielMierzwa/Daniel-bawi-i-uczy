@@ -37,8 +37,7 @@ namespace Learning.App.ViewModels
             _dbContext.Notes.Add(new Data.Models.Note { Title = title, Content = content, CreatedAt = DateTime.Now, UserId = 1 });
             await _dbContext.SaveChangesAsync();
 
-            await Shell.Current.DisplayAlert("Rejestracja", "Konto zostało utworzone.", "OK");
-            await Shell.Current.GoToAsync("///" + nameof(LoginPage));
+            await Shell.Current.DisplayAlert("", "Notatka została utworzona", "OK");
         }
         public async Task GetDbContext(IDbContextFactory<LearningDbContext> dbContextFactory)
         {
