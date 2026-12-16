@@ -34,6 +34,7 @@ namespace Learning.App.ViewModels
         }
 
         [RelayCommand]
+        // haslo trudniejsze
         private async Task Register()
         {
             var normalizedLogin = UserName.Trim();

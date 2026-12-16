@@ -12,7 +12,7 @@
         <VerticalStackLayout Padding="20" Spacing="18">
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
                 <Border WidthRequest="92" HeightRequest="92" Stroke="{DynamicResource Primary}"
-                        StrokeThickness="2" StrokeShape="Ellipse" BackgroundColor="{AppThemeBinding Light=#F3F0FF, Dark=#29223F}">
+                        StrokeThickness="2" StrokeShape="Ellipse" BackgroundColor="#DDF3F5">
                     <Label Text="Zdjęcie" FontSize="12" HorizontalOptions="Center"
                            VerticalOptions="Center" TextColor="{DynamicResource Primary}" />
                 </Border>
@@ -45,10 +45,6 @@
 
             <Button x:Name="EditButton" Text="{Binding EditButtonText}" HorizontalOptions="Center" WidthRequest="160"
                     Command="{Binding OnEditCommand}" />
-            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
-                <Button Text="Logowanie" Command="{Binding OnLoginCommand}" />
-                <Button Text="Rejestracja" Command="{Binding OnRegisterCommand}" />
-            </HorizontalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

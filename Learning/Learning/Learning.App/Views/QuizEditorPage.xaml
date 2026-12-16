@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Learning.App.Views.QuizEditorPage"
-             Title="Edytor quizu">
+             Title="">
 
     <!--
         BindingContext = QuizEditorViewModel (wstrzykiwany w code-behind). Bindingi bez x:DataType.
@@ -44,14 +44,14 @@
                 <Border Style="{StaticResource FormCard}" VerticalOptions="Start">
                     <VerticalStackLayout Spacing="12">
 
-                        <Border Style="{StaticResource FieldBorder}">
+                        <Border>
                             <Entry Placeholder="pytanie" Text="{Binding QuestionText}" />
                         </Border>
 
                         <!-- Odpowiedzi (max 4): [checkbox = poprawna] [treść] [X = usuń]. Odpowiedź 1 jest zawsze, reszta zależy od AnswerCount. -->
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
                             <CheckBox IsChecked="{Binding AnswerCorrect[0]}" />
-                            <Border Grid.Column="1" Style="{StaticResource FieldBorder}">
+                            <Border Grid.Column="1" >
                                 <Entry Placeholder="odpowiedź 1" Text="{Binding AnswerTexts[0]}" />
                             </Border>
                             <ImageButton Grid.Column="2" Style="{StaticResource IconButton}" Source="close.png"
@@ -60,7 +60,7 @@
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8"
                               IsVisible="{Binding IsAnswer2Visible}">
                             <CheckBox IsChecked="{Binding AnswerCorrect[1]}" />
-                            <Border Grid.Column="1" Style="{StaticResource FieldBorder}">
+                            <Border Grid.Column="1">
                                 <Entry Placeholder="odpowiedź 2" Text="{Binding AnswerTexts[1]}" />
                             </Border>
                             <ImageButton Grid.Column="2" Style="{StaticResource IconButton}" Source="close.png"
@@ -68,8 +68,8 @@
                         </Grid>
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8"
                               IsVisible="{Binding IsAnswer3Visible}">
-                            <CheckBox IsChecked="{Binding AnswerCorrect[2]}" />
-                            <Border Grid.Column="1" Style="{StaticResource FieldBorder}">
+                            <CheckBox   IsChecked="{Binding AnswerCorrect[2]}" />
+                            <Border  Grid.Column="1" >
                                 <Entry Placeholder="odpowiedź 3" Text="{Binding AnswerTexts[2]}" />
                             </Border>
                             <ImageButton Grid.Column="2" Style="{StaticResource IconButton}" Source="close.png"
@@ -78,7 +78,7 @@
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8"
                               IsVisible="{Binding IsAnswer4Visible}">
                             <CheckBox IsChecked="{Binding AnswerCorrect[3]}" />
-                            <Border Grid.Column="1" Style="{StaticResource FieldBorder}">
+                            <Border Grid.Column="1" >
                                 <Entry Placeholder="odpowiedź 4" Text="{Binding AnswerTexts[3]}" />
                             </Border>
                             <ImageButton Grid.Column="2" Style="{StaticResource IconButton}" Source="close.png"
