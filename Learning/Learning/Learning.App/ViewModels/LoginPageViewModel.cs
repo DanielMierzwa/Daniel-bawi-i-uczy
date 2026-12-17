@@ -46,7 +46,7 @@ namespace Learning.App.ViewModels
                 return;
             }
 
-            var token = "twoj_kod_jwt";
+            var token = user.Id.ToString();
             await SecureStorage.Default.SetAsync("oauth_token", token);
             _authService.SetToken(token);
             await Shell.Current.GoToAsync("///" + nameof(MainPage));
